@@ -4,6 +4,9 @@ import mongoose from "mongoose";
 import morgan from "morgan";
 import dotenv from "dotenv";
 
+// Import routes
+import routes from "./routes/index.js";
+
 dotenv.config();
 
 const app = express();
@@ -36,6 +39,8 @@ app.get("/", (req, res) => {
     timestamp: new Date().toISOString(),
   });
 });
+
+app.use("/api-v1", routes);
 
 // error handling middleware
 app.use((err, req, res, next) => {
