@@ -6,10 +6,9 @@ const registerUser = async (req, res) => {
     const { name, email, password } = req.body;
 
     const existingUser = await User.findOne({ email });
-
     if (existingUser) {
-      return res.status(400).json({
-        error: "User already exists",
+      return res.status(409).json({
+        message: "Email already exists. Please use a different email address.",
       });
     }
 
