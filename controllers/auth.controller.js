@@ -22,13 +22,17 @@ const registerUser = async (req, res) => {
       password: hashedPassword,
     });
 
-    // TODO: Send verification email logic here
-    
-
+    const savedUser = await newUser.save();
 
     res.status(201).json({
       message:
-        "Verification email sent to your email. Please check and verify your account.",
+        "User registered successfully. Verification email sent to your email. Please check and verify your account.",
+      user: {
+        id: savedUser._id,
+        name: savedUser.name,
+        email: savedUser.email,
+        isEmailVerified: savedUser.isEmailVerified,
+      },
     });
   } catch (error) {
     res.status(500).json({

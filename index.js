@@ -4,7 +4,6 @@ import mongoose from "mongoose";
 import morgan from "morgan";
 import dotenv from "dotenv";
 
-// Import routes
 import routes from "./routes/index.js";
 
 dotenv.config();
@@ -15,13 +14,24 @@ app.use(express.json());
 app.use(
   cors({
     origin: process.env.FRONTEND_URL,
-    methods: "GET,PUT,POST,DELETE",
-    allowedHeaders: "Content-Type,Authorization",
+    methods: ["GET", "PUT", "POST", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+    credentials: true,
   })
 );
+
+app.options(
+  "*",
+  cors({
+    origin: process.env.FRONTEND_URL,
+    methods: ["GET", "PUT", "POST", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+    credentials: true,
+  })
+);
+
 app.use(morgan("dev"));
 
-//db connection
 mongoose
   .connect(process.env.MONGODB_URI)
   .then(() => {
@@ -42,7 +52,6 @@ app.get("/", (req, res) => {
 
 app.use("/api-v1", routes);
 
-// error handling middleware
 app.use((err, req, res, next) => {
   console.error(err.stack);
   res.status(500).json({
@@ -54,7 +63,6 @@ app.use((err, req, res, next) => {
   });
 });
 
-// not found middleware
 app.use((req, res, next) => {
   res.status(404).json({
     error: "Not Found",

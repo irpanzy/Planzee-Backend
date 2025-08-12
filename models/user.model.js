@@ -21,7 +21,8 @@ const userSchema = new Schema(
     },
     profilePicture: {
       type: String,
-      required: true,
+      required: false,
+      default: null,
     },
     isEmailVerified: {
       type: Boolean,
